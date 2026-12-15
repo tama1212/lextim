@@ -4,18 +4,31 @@ const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelecto
 const SITE=$('#site'),HERO=$('#hero');
 const reduceM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const reflow=e=>void e.offsetWidth;
+if(!SITE||!HERO)return;
+/* intervals stop when the page is left and resume if it comes back from the back/forward cache */
+const timers=[];
+function every(fn,ms){const t={start(){t.id=setInterval(fn,ms);},stop(){clearInterval(t.id);}};t.start();timers.push(t);}
+addEventListener('pagehide',()=>timers.forEach(t=>t.stop()));
+addEventListener('pageshow',e=>{if(e.persisted)timers.forEach(t=>t.start());});
 
 /* ---- design-width scaling: the layout is drawn at 1440px and scaled to the window ---- */
-function fit(){const w=document.documentElement.clientWidth||innerWidth;SITE.style.setProperty('--z',Math.max(.5,w/1440).toFixed(4));setTlx();}
+/* --dy: how much taller (+) or shorter (-) the window is than the 900px design, so fixed items keep their distance from the bottom edge */
+function fit(){const w=document.documentElement.clientWidth||innerWidth,z=Math.max(.5,w/1440).toFixed(4);SITE.style.setProperty('--z',z);SITE.style.setProperty('--dy',(innerHeight/z-900).toFixed(2)+'px');setTlx();}
 function setTlx(){const tl=$('.tl');if(tl)SITE.style.setProperty('--tlx',(1352-tl.offsetWidth)+'px');}
 addEventListener('resize',fit);
 
 /* ---- split text into characters ---- */
-function splitEl(el,color){
+function splitEl(el){
+  const label=el.textContent;
   const walk=n=>{[...n.childNodes].forEach(c=>{
     if(c.nodeType===3){const f=document.createDocumentFragment();[...c.textContent].forEach(ch=>{const s=document.createElement('span');s.className='ch';s.textContent=ch;f.appendChild(s);});c.replaceWith(f);}
     else if(c.nodeType===1&&c.tagName!=='BR')walk(c);});};
   walk(el);
+  // screen readers get the whole sentence; the single characters are for show only
+  if(el.closest('[aria-hidden="true"]'))return;
+  const show=document.createElement('span'),read=document.createElement('span');
+  show.setAttribute('aria-hidden','true');show.append(...el.childNodes);
+  read.className='vh';read.textContent=label;el.append(read,show);
 }
 $$('[data-split]').forEach(e=>splitEl(e));
 $$('[data-split-c]').forEach(e=>splitEl(e));
@@ -29,13 +42,13 @@ $$('.btt .rg').forEach(rg=>{const T='LEXTIM · FROM LIFE & TIME IS MONEY · ';[.
 
 /* ---- rotating word ---- */
 let ri=0;const lst=$('.lst');
-setInterval(()=>{if(!SITE.classList.contains('s5'))return;ri++;lst.style.transition='transform .7s cubic-bezier(.65,0,.35,1)';lst.style.transform='translateY(-'+ri*96+'px)';if(ri===3){setTimeout(()=>{lst.style.transition='none';lst.style.transform='none';ri=0;},720);}},2200);
+if(lst&&!reduceM)every(()=>{if(!SITE.classList.contains('s5'))return;ri++;lst.style.transition='transform .7s cubic-bezier(.65,0,.35,1)';lst.style.transform='translateY(-'+ri*96+'px)';if(ri===3){setTimeout(()=>{lst.style.transition='none';lst.style.transform='none';ri=0;},720);}},2200);
 
 /* ---- opening: logo forms from shards, then settles at the hero ---- */
 const OM=$('.mark'),GEOM={left:[0,0,38,275],bottom:[0,237,201,38],right:[237,0,38,275],top:[74,0,201,38],dot:[154,153,41,41]},BARS=['left','top','right','bottom'],T_DOT=2.7,T_END=4.1;
-let oRip,oRaf=0,oBars=[],oShards=[],oDot,oDrops=[],oGoo,oGoo2,oOv;const oBlur=$('#gooBlur');
+let oRip,oBars=[],oShards=[],oDot,oDrops=[],oGoo,oGoo2,oOv;const oBlur=$('#gooBlur');
 const cl=x=>Math.max(0,Math.min(1,x)),sm=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)},eo4=p=>1-Math.pow(1-p,4);
-function oBuild(){OM.innerHTML='';oBars=[];oShards=[];oDrops=[];const S=275;
+function oBuild(){OM.replaceChildren(...$$('.still',OM));oBars=[];oShards=[];oDrops=[];const S=275;
  oGoo=document.createElement('div');oGoo.className='goo';OM.appendChild(oGoo);
  BARS.forEach(n=>{const g=GEOM[n],el=document.createElement('div');el.className='bar';el.style.cssText='left:'+g[0]+'px;top:'+g[1]+'px;width:'+g[2]+'px;height:'+g[3]+'px';const mc=document.createElement('div');mc.className='mc';mc.style.backgroundSize='550px 275px';el.appendChild(mc);oGoo.appendChild(el);oBars.push({el,m:mc,w:g[2],h:g[3],gx:g[0],gy:g[1]});});
  const ar=BARS.map(n=>GEOM[n][2]*GEOM[n][3]),tot=ar.reduce((a,b)=>a+b,0);
@@ -60,7 +73,7 @@ function oApply(t){oRipple(t);
   oDot.style.opacity=1;oGoo2.style.filter=u>.62?'none':'url(#goo2)';oDot.style.transform='scale('+X+','+Y+')';oDot.style.borderRadius=((1-sm(.3,.62,u))*50)+'%';
   oDrops.forEach(d=>{const out=eo4(cl(u/.16)),back=sm(.18,.55,u),r=d.r*out*(1-back),z=1-.7*back;d.el.style.opacity=u<.58?1:0;d.el.style.transform='translate('+Math.cos(d.a)*r+'px,'+Math.sin(d.a)*r+'px) scale('+z+')';});}}
 function oRipple(t){if(!oRip)return;const u=cl((t-T_DOT)/.9);oRip.style.opacity=u<=0||u>=1?0:.4*(1-u);oRip.style.transform='scale('+(.3+eo4(u)*5)+')';}
-function oFinal(){oApply(T_END+1);oGoo.style.filter='none';oGoo2.style.filter='none';oDrops.forEach(d=>d.el.style.opacity=0);if(oRip)oRip.style.opacity=0;}
+function oFinal(){oApply(T_END+1);oGoo.style.filter='none';oGoo2.style.filter='none';oDrops.forEach(d=>d.el.style.opacity=0);if(oRip)oRip.style.opacity=0;oShards.forEach(s=>s.el.remove());oShards=[];}
 
 /* ---- the logo shivers now and then: a quick wobble with a rainbow wash ---- */
 let lxBusy=0;
@@ -74,19 +87,24 @@ function lxPulse(){if(!SITE.classList.contains('s3')||lxBusy||!oOv||scrolled)ret
 
 /* ---- scroll state: nav + buttons dock at the right once the page moves ---- */
 let scrolled=false;
+/* items that are still invisible must not take keyboard focus */
+const NAV=[$('.tl'),$('.gn')],BTNS=[$('.hb')],BTT=[$('.btt')];
+const lock=(els,on)=>els.forEach(e=>{if(e)e.inert=on;});
+lock([...NAV,...BTNS,...BTT],true);
 function onScroll(){
   const on=scrollY>60&&SITE.classList.contains('s5');
-  if(on===scrolled)return;scrolled=on;SITE.classList.toggle('s6',on);setTlx();
+  if(on===scrolled)return;scrolled=on;SITE.classList.toggle('s6',on);setTlx();lock(BTT,!on);
 }
 addEventListener('scroll',onScroll,{passive:true});
 
-function play(){
+function play(skip){
+  const still=reduceM||skip;
   fit();SITE.className='noanim';oBuild();oApply(0);reflow(SITE);
   requestAnimationFrame(()=>{SITE.classList.remove('noanim');
-    const after=()=>{if(!reduceM){setTimeout(lxPulse,3200);setInterval(lxPulse,11000);}};
-    const stages=()=>{setTimeout(()=>SITE.classList.add('s3'),reduceM?0:500);setTimeout(()=>SITE.classList.add('s4'),reduceM?0:1400);setTimeout(()=>{SITE.classList.add('s5');onScroll();},reduceM?0:2000);};
-    if(reduceM){oFinal();stages();after();return;}
-    const t0=performance.now();(function tick(now){const t=(now-t0)/1000*1.15;if(t>=T_END){oFinal();stages();after();return;}oApply(t);oRaf=requestAnimationFrame(tick);})(t0);});
+    const after=()=>{if(!reduceM){setTimeout(lxPulse,3200);every(lxPulse,11000);}};
+    const stages=()=>{setTimeout(()=>SITE.classList.add('s3'),still?0:500);setTimeout(()=>{SITE.classList.add('s4');lock(NAV,false);},still?0:1400);setTimeout(()=>{SITE.classList.add('s5');lock(BTNS,false);onScroll();},still?0:2000);};
+    if(still){oFinal();stages();after();return;}
+    const t0=performance.now();(function tick(now){const t=(now-t0)/1000*1.15;if(t>=T_END){oFinal();stages();after();return;}oApply(t);requestAnimationFrame(tick);})(t0);});
 }
 
 /* ---- reveal on scroll ---- */
@@ -94,10 +112,18 @@ const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.t
 $$('.rv').forEach(s=>io.observe(s));
 
 /* ---- start ---- */
-(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(()=>{
+// a link such as /#contact opens at that section, without the opening (it would play off screen)
+function hashTarget(){let id='';try{id=decodeURIComponent(location.hash.slice(1));}catch(e){}
+  const el=id&&document.getElementById(id);return el&&el!==HERO&&el.id!=='main'&&SITE.contains(el)?el:null;}
+const fontsReady=document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve();
+// do not let a slow font server hold back the opening
+Promise.race([fontsReady,new Promise(r=>setTimeout(r,2500))]).then(()=>{
   // keep the browser from restoring a scrolled position before the opening plays
   if('scrollRestoration' in history)history.scrollRestoration='manual';
-  scrollTo(0,0);play();
+  const target=hashTarget();
+  if(target)target.scrollIntoView({behavior:'instant'});else scrollTo(0,0);
+  play(!!target);
 });
+fontsReady.then(setTlx);
 fit();
 })();
