@@ -1,0 +1,67 @@
+/* Lextim corporate site — 下層ページ共通(PC, 1440 design)
+   style.css のあとに読み込む。色・イージングの変数は style.css の :root を使う */
+
+/* ---------- 固定レイヤー ----------
+   --nav0: スクロール0のときのナビの top(= ヒーロー下端 − 308)。lower.js が測って入れる。ここの値はJS停止時用(サービスページ)
+   スクロール後(.s6)の位置・大きさは style.css のトップの指定をそのまま使う */
+#site.low{--nav0:371px}
+#site.low:not(.s6) .tl{left:var(--tlx,1228px);top:calc(var(--nav0) - 43px);transform:scale(1.1161)}
+#site.low:not(.s6) .gn{top:var(--nav0)}
+#site.low:not(.s6) .hb a{left:1152px;top:calc(var(--nav0) + 220px);width:200px;height:40px;font-size:13px}
+#site.low:not(.s6) .hb a:nth-child(2){left:1152px;top:calc(var(--nav0) + 268px)}
+
+/* ---------- ヒーロー ---------- */
+#site.low #hero{height:auto;padding:200px 328px 116px 88px;display:flex;flex-direction:column;align-items:flex-start;gap:28px}
+#site.low #hero>*{position:relative;z-index:1;margin:0}
+#site.pre .fade{opacity:0;transform:translateY(14px)} /* 読み込み中だけ。lower.js が外すと順に表示される */
+.mono{margin:0;font:500 12px/16px 'DM Mono','Noto Sans JP',monospace;letter-spacing:.08em;color:var(--mute)}
+#hero .mono{font-size:13px;line-height:17px}
+.lh1{font-weight:900;font-size:128px;line-height:140px;letter-spacing:0}
+.llead{width:720px;font-weight:500;font-size:18px;line-height:32px;color:#2b2f36}
+.chips{display:flex;gap:12px;padding-top:16px}
+.chip{display:flex;align-items:center;gap:10px;height:42px;padding:10px 18px;border:1px solid var(--ink);font:600 16px/20px 'Outfit',sans-serif;transition:background .3s,color .3s}
+.chip .no{font:400 12px/16px 'DM Mono',monospace;color:var(--acc)}
+.chip svg{width:16px;height:16px;stroke-width:2.25}
+.chip:hover{background:var(--ink);color:var(--bg)}
+
+/* ---------- 区切り罫線(本文幅 x=88〜1112。ナビのボタンと重なるので全幅にしない) ---------- */
+.rule::before{content:'';position:absolute;left:88px;top:0;width:1024px;height:1px;background:var(--ink)}
+
+/* ---------- アイコン枠(stroke-width は24pxのviewBox基準。表示上の線幅は1.25px) ---------- */
+.ibox{display:flex;align-items:center;justify-content:center;flex:none;border:1px solid var(--line)}
+.ibox svg{display:block}
+
+/* ---------- サービス区画 ---------- */
+.svc{display:flex;align-items:flex-start;gap:64px;padding-top:96px;padding-bottom:96px}
+.svc .meta{width:360px;flex:none;display:flex;flex-direction:column;align-items:flex-start;gap:24px}
+.svc .meta .no{font:600 20px/25px 'Outfit',sans-serif;color:var(--acc)}
+.svc .ibox{width:72px;height:72px}
+.svc .ibox svg{width:32px;height:32px;stroke-width:.9375}
+.svc .body{width:600px;flex:none;display:flex;flex-direction:column;align-items:flex-start;gap:28px}
+.svc .body>*{margin:0}
+.svc h2{font:600 112px/120px 'Outfit',sans-serif}
+#food h2{color:var(--acc)}
+.svc .jt{font-weight:700;font-size:28px;line-height:34px}
+.svc .tx{width:600px;font-weight:500;font-size:16px;line-height:30px;color:#2b2f36}
+.svc ul{list-style:none;padding:0;display:flex;flex-direction:column;align-items:flex-start}
+.svc li{display:flex;align-items:center;gap:14px;height:55px;padding:16px 0;border-bottom:1px solid var(--line);font-weight:500;font-size:16px;line-height:19px}
+.svc li svg{width:22px;height:22px;flex:none;color:var(--acc);stroke-width:1.636}
+
+/* 黒地のボタン。形と動きは .btn、ホバーの反転は .btn.sd と同じ */
+.btn.go{width:auto;height:50px;padding:0 27px;gap:12px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:500;font-size:14px;letter-spacing:0}
+.btn.go::before{background:var(--bg)}
+.btn.go:hover{color:var(--ink)}
+.btn.go .ar{position:relative;right:auto;top:auto;width:18px;height:18px;opacity:1}
+.btn.go .ar svg{width:18px;height:18px;stroke-width:2}
+
+/* ---------- Process ---------- */
+#process{padding-top:120px;padding-bottom:140px}
+#process .ttl{height:50px}
+#process .ttl .t{font-size:40px;line-height:50px}
+.steps{list-style:none;margin:56px 0 0;padding:0;width:1024px;display:flex;align-items:flex-start;gap:32px}
+.steps li{width:232px;flex:none;display:flex;flex-direction:column;align-items:flex-start;gap:20px;padding-top:28px;border-top:1px solid var(--ink)}
+.steps .no{font:400 13px/17px 'DM Mono',monospace;color:var(--acc)}
+.steps .ibox{width:56px;height:56px}
+.steps .ibox svg{width:26px;height:26px;stroke-width:1.154}
+.steps h3{margin:0;font-weight:700;font-size:22px;line-height:26px}
+.steps p{margin:0;font-weight:500;font-size:14px;line-height:24px;color:#2b2f36}
