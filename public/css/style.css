@@ -23,7 +23,7 @@ button{font:inherit;color:inherit}
 #hero{position:relative;width:1440px;height:max(900px,calc(100vh / var(--z)));overflow:hidden;background:var(--bg)}
 .herob{position:absolute;left:88px;top:99px;display:flex;flex-direction:column;gap:48px;align-items:flex-start}
 .eb{font-weight:500;font-size:14px;line-height:17px;letter-spacing:.06em;color:var(--mute)}
-.big{font-weight:900;font-size:180px;line-height:1.02;letter-spacing:-.02em;margin:0}
+.big{font-weight:900;font-size:152px;line-height:1.10;letter-spacing:-.035em;margin:0}
 .mask{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
 .mask .ch{display:inline-block;transform:translateY(125%);transition:transform .95s var(--ease-out)}
 #site.s5 .mask .ch{transform:none}
@@ -37,7 +37,7 @@ button{font:inherit;color:inherit}
 .noanim,.noanim *{transition:none!important}
 
 .mark{position:absolute;left:0;top:0;width:275px;height:275px;transform-origin:0 0;transform:translate(420px,150px) scale(2.1818);transition:transform .8s var(--ease),opacity .6s ease-out}
-#site.s3 .mark{transform:translate(805px,183px) scale(1.2291)}
+#site.s3 .mark{transform:translate(820.35px,177.35px) scale(1.1175)}
 .mark .still{display:none}
 .mark .bar{position:absolute;background:var(--ink);overflow:hidden;will-change:transform,opacity}
 .mark .mc{position:absolute;inset:0;background:var(--rainbow);filter:brightness(1.08) saturate(1.15);background-size:200% 100%}
