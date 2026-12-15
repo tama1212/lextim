@@ -4,6 +4,7 @@
 .fade,.tl,.gn>*,.hb a,.ttl .en{opacity:1!important;transform:none!important;pointer-events:auto!important}
 .mk2 .sq,.mk2 .dt{opacity:1!important;transform:none!important}
 .stm .ch{color:var(--ink)!important}
+.herob{transform:none!important}
 .mark{transform:translate(820px,177px) scale(1.12)!important}
 .mark>:not(.still){display:none!important}
 .mark .still{display:block;width:275px;height:275px;fill:var(--ink)}

@@ -12,8 +12,9 @@ addEventListener('pagehide',()=>timers.forEach(t=>t.stop()));
 addEventListener('pageshow',e=>{if(e.persisted)timers.forEach(t=>t.start());});
 
 /* ---- design-width scaling: the layout is drawn at 1440px and scaled to the window ---- */
-/* --dy: how much taller (+) or shorter (-) the window is than the 900px design, so fixed items keep their distance from the bottom edge */
-function fit(){const w=document.documentElement.clientWidth||innerWidth,z=Math.max(.5,w/1440).toFixed(4);SITE.style.setProperty('--z',z);SITE.style.setProperty('--dy',(innerHeight/z-900).toFixed(2)+'px');setTlx();}
+/* --dy: how much taller (+) or shorter (-) the window is than the 900px design, so fixed items keep their distance from the bottom edge
+   --hk: shrinks the hero text (99px to 708px) and logo in short windows so they end 32px above the buttons; 1 from 860px up */
+function fit(){const w=document.documentElement.clientWidth||innerWidth,z=Math.max(.5,w/1440).toFixed(4);SITE.style.setProperty('--z',z);const vh=innerHeight/z;SITE.style.setProperty('--dy',(vh-900).toFixed(2)+'px');SITE.style.setProperty('--hk',Math.min(1,Math.max(.6,(vh-251)/609)).toFixed(4));setTlx();}
 function setTlx(){const tl=$('.tl');if(tl)SITE.style.setProperty('--tlx',(1352-tl.offsetWidth)+'px');}
 addEventListener('resize',fit);
 
