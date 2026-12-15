@@ -24,6 +24,12 @@
 .chip svg{width:16px;height:16px;stroke-width:2.25}
 .chip:hover{background:var(--ink);color:var(--bg)}
 
+/* ---------- セクション見出し(Process / Contact など。下層は40px、トップは28px) ----------
+   マークと文字の間隔16px、上下中央ぞろえは style.css の .ttl のまま。サブ文字の上端は見出しの上端から17px下になる */
+.low .ttl{height:50px}
+.low .ttl .t{font-size:40px;line-height:50px}
+.low .ttl .en{line-height:16px}
+
 /* ---------- 区切り罫線(本文幅 x=88〜1112。ナビのボタンと重なるので全幅にしない) ---------- */
 .rule::before{content:'';position:absolute;left:88px;top:0;width:1024px;height:1px;background:var(--ink)}
 
@@ -56,8 +62,6 @@
 
 /* ---------- Process ---------- */
 #process{padding-top:120px;padding-bottom:140px}
-#process .ttl{height:50px}
-#process .ttl .t{font-size:40px;line-height:50px}
 .steps{list-style:none;margin:56px 0 0;padding:0;width:1024px;display:flex;align-items:flex-start;gap:32px}
 .steps li{width:232px;flex:none;display:flex;flex-direction:column;align-items:flex-start;gap:20px;padding-top:28px;border-top:1px solid var(--ink)}
 .steps .no{font:400 13px/17px 'DM Mono',monospace;color:var(--acc)}
