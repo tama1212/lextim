@@ -21,7 +21,17 @@ button{font:inherit;color:inherit}
 
 /* ---------- opening / hero ---------- */
 #hero{position:relative;width:1440px;height:max(900px,calc(100vh / var(--z)));overflow:hidden;background:var(--bg)}
-.herob{position:absolute;left:88px;top:99px;display:flex;flex-direction:column;gap:48px;align-items:flex-start}
+/* continuous-form paper holes (Figma "Pattern / TR"): centres x=24 and 1416, 36px apart */
+#hero::before{content:'';position:absolute;inset:0;pointer-events:none;
+  background-image:
+    radial-gradient(circle,rgba(11,12,14,.16) 5px,transparent 5.6px),
+    radial-gradient(circle,rgba(11,12,14,.16) 5px,transparent 5.6px),
+    linear-gradient(90deg,transparent 47px,rgba(11,12,14,.10) 47px,rgba(11,12,14,.10) 48px,transparent 48px),
+    linear-gradient(90deg,transparent 1391px,rgba(11,12,14,.10) 1391px,rgba(11,12,14,.10) 1392px,transparent 1392px);
+  background-size:48px 36px,48px 36px,1440px 100%,1440px 100%;
+  background-position:0 0,1392px 0,0 0,0 0;
+  background-repeat:repeat-y,repeat-y,no-repeat,no-repeat}
+.herob{position:absolute;z-index:1;left:88px;top:99px;display:flex;flex-direction:column;gap:48px;align-items:flex-start}
 .eb{font-weight:500;font-size:14px;line-height:17px;letter-spacing:.06em;color:var(--mute)}
 .big{font-weight:900;font-size:152px;line-height:1.10;letter-spacing:-.035em;margin:0}
 .mask{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
@@ -36,7 +46,7 @@ button{font:inherit;color:inherit}
 #site.s5 .fade{opacity:1;transform:none}
 .noanim,.noanim *{transition:none!important}
 
-.mark{position:absolute;left:0;top:0;width:275px;height:275px;transform-origin:0 0;transform:translate(420px,150px) scale(2.1818);transition:transform .8s var(--ease),opacity .6s ease-out}
+.mark{position:absolute;z-index:1;left:0;top:0;width:275px;height:275px;transform-origin:0 0;transform:translate(420px,150px) scale(2.1818);transition:transform .8s var(--ease),opacity .6s ease-out}
 #site.s3 .mark{transform:translate(820.35px,177.35px) scale(1.1175)}
 .mark .still{display:none}
 .mark .bar{position:absolute;background:var(--ink);overflow:hidden;will-change:transform,opacity}
