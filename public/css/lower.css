@@ -171,3 +171,39 @@ button.tag{cursor:pointer}
 #faq summary svg{width:24px;height:24px;flex:none}
 #faq details[open] .v{display:none}
 #faq details p{margin:0;width:900px;padding:0 0 36px;font-size:16px;line-height:29px;color:#2b2f36}
+
+/* ---------- 職種詳細: ヒーロー ----------
+   見出しは data-fit で1行に収める(lower.js の fit)。ここの120pxは初期値で、JS停止時は折り返す */
+#site.low #hero.hjob{padding:112px 328px 95px 88px;gap:26px}
+#hero.hjob .mono{font-size:12px;line-height:16px}
+.hjob .ibox{width:72px;height:72px}
+.hjob .ibox svg{width:32px;height:32px;stroke-width:.9375}
+.hjob .tags{height:28px;align-items:flex-start} /* 段の高さはFigmaの28px、タグは26px */
+.hjob h1{font-weight:900;font-size:120px;line-height:1.05;letter-spacing:-.03em}
+.jlead{width:760px;font-size:17px;line-height:31px;color:#2b2f36}
+
+/* ---------- 職種詳細: 本文と募集要項 ---------- */
+#job{display:flex;align-items:flex-start;gap:48px;padding-top:64px;padding-bottom:120px}
+.jmain{width:656px;flex:none;display:flex;flex-direction:column;gap:72px}
+.jmain section{display:flex;flex-direction:column;gap:20px;padding-top:24px;border-top:1px solid var(--ink)}
+.jmain h2{margin:0;font-weight:900;font-size:32px;line-height:38px;letter-spacing:-.01em}
+.jmain .tx{margin:0;font-size:16px;line-height:30px;color:#2b2f36}
+.jmain ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:20px}
+.jmain li{position:relative;padding-left:28px;font-size:16px;line-height:29px}
+.jmain li::before{content:'—';position:absolute;left:0;top:0;font:600 16px/20px 'Outfit',sans-serif;color:var(--acc)}
+.summary{width:320px;flex:none;padding:32px;border:1px solid var(--line);background:#fff}
+.summary dl{margin:0 0 28px}
+.summary dl>div{display:flex;flex-direction:column;gap:6px;padding:18px 0;border-bottom:1px solid var(--line)}
+.summary dt{font-size:11px;line-height:13px;letter-spacing:.06em;color:var(--mute)}
+.summary dd{margin:0;font-weight:500;font-size:15px;line-height:24px}
+.summary .btn{justify-content:center}
+.summary .btn+.btn{margin-top:12px}
+
+/* ---------- 職種詳細: ほかの募集職種(行は .prow) ---------- */
+#others .prow{height:134px}
+#others .prow .ibox{width:44px;height:44px}
+#others .prow .ibox svg{width:20px;height:20px;stroke-width:1.5}
+#others .prow .nm{gap:6px}
+#others .prow b{line-height:45px}
+#others .prow>svg{width:25px;height:25px;flex:none;transition:color .3s var(--ease)}
+#others .prow:hover>svg{color:var(--bg)}

@@ -11,8 +11,19 @@ function scale(){
   const w=document.documentElement.clientWidth||innerWidth,z=Math.max(.5,w/1440).toFixed(4);
   SITE.style.setProperty('--z',z);SITE.style.setProperty('--dy',(innerHeight/z-900).toFixed(2)+'px');
 }
+/* ---- 見出しを1行に収める(data-fit): 幅1024に入る最大の大きさ。120pxまで、下限56px ---- */
+function fit(){
+  $$('[data-fit]').forEach(el=>{
+    const z=+SITE.style.getPropertyValue('--z')||1,r=document.createRange(),st=el.style;
+    st.whiteSpace='nowrap';st.fontSize='120px';r.selectNodeContents(el);
+    const w=r.getBoundingClientRect().width/z,size=Math.max(56,Math.min(120,Math.floor(10240*120/w)/10));
+    st.fontSize=size+'px';st.lineHeight=Math.round(size*1.05)+'px';
+    if(w*size/120>1024)st.whiteSpace=''; // 下限でも入らないときは折り返す
+  });
+}
 /* ---- スクロール0のナビ位置: 積み(高さ308)の下端をヒーローの下端に合わせる ---- */
 function place(){
+  fit(); // 見出しの大きさでヒーローの高さが変わるので、測る前に決める
   const hero=$('#hero'),tl=$('.tl');
   if(hero)SITE.style.setProperty('--nav0',(hero.offsetTop+hero.offsetHeight-308)+'px');
   if(tl)SITE.style.setProperty('--tlx',(1352-tl.offsetWidth)+'px');
