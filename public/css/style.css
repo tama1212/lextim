@@ -21,8 +21,11 @@ button{font:inherit;color:inherit}
 
 /* ---------- opening / hero ---------- */
 #hero{position:relative;width:1440px;height:max(900px,calc(100vh / var(--z)));overflow:hidden;background:var(--bg)}
-/* continuous-form paper holes (Figma "Pattern / TR"): centres x=24 and 1416, 36px apart */
-#hero::before{content:'';position:absolute;inset:0;pointer-events:none;
+/* 連続用紙の穴と罫線(Figma「Pattern / TR」)。穴の中心 x=24 と 1416、最初の穴 y=18、36px間隔
+   ヒーロー/タイトル領域専用。768px未満では非表示にする予定(レスポンシブ対応時)
+   本文・FAQ・フォーム・問い合わせ・フッターには使わない。中身は z-index:1 で模様より前面に出す */
+.pf{position:relative}
+.pf::before{content:'';position:absolute;inset:0;pointer-events:none;
   background-image:
     radial-gradient(circle,rgba(11,12,14,.16) 5px,transparent 5.6px),
     radial-gradient(circle,rgba(11,12,14,.16) 5px,transparent 5.6px),
