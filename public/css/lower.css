@@ -224,3 +224,18 @@ button.tag{cursor:pointer}
 .policy p{width:600px;flex:none;margin:0;font-size:16px;line-height:30px}
 .note{margin:48px 0 0;font-size:12px;line-height:14px;letter-spacing:.04em;color:var(--mute)}
 .policy+.note{line-height:22px}
+
+/* ---------- お知らせ詳細(題名が長いときは折り返し、ヒーローが伸びる) ---------- */
+#site.low #hero.hpost{min-height:615px;padding:112px 328px 95px 88px;gap:26px}
+#hero.hpost .mono{font-size:12px;line-height:16px}
+.pmeta{display:flex;align-items:center;gap:16px}
+.pmeta time{font:400 14px/18px 'DM Mono',monospace;letter-spacing:.04em;color:var(--mute)}
+.hpost h1{width:1024px;font-weight:900;font-size:64px;line-height:83px}
+#post{display:flex;flex-direction:column;align-items:flex-start;gap:48px;padding-top:64px;padding-bottom:120px}
+.article{width:656px;display:flex;flex-direction:column;gap:28px}
+.article>*{margin:0}
+.article p{font-size:17px;line-height:33px}
+.article h2{font-weight:900;font-size:28px;line-height:39px}
+.article .ph{height:368px;background:#dbdee0}
+.pnav{width:656px;display:flex;justify-content:space-between;padding:27px 0;border:solid var(--rule);border-width:1px 0;font-weight:500;font-size:14px;line-height:14px}
+.btn.back{font-weight:500;font-size:14px;letter-spacing:0}
