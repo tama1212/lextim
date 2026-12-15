@@ -210,3 +210,17 @@ button.tag{cursor:pointer}
 #others .prow b{line-height:45px}
 #others .prow>svg{width:25px;height:25px;flex:none;transition:color .3s var(--ease)}
 #others .prow:hover>svg{color:var(--bg)}
+
+/* ---------- 会社概要・プライバシーポリシー(ヒーローは .hnews。フィルタが無い分、高さは617px) ---------- */
+.low{--rule:rgba(11,12,14,.12)}
+.doc{padding-bottom:72px}
+.deflist,.policy{width:1024px;margin:0;padding:0;list-style:none;border-top:1px solid var(--rule)}
+.deflist>div{display:flex;align-items:flex-start;gap:32px;padding:30px 0;border-bottom:1px solid var(--rule)}
+.deflist dt{width:140px;flex:none;font-weight:500;font-size:14px;line-height:17px;letter-spacing:.04em;color:var(--mute)}
+.deflist dd{flex:1;margin:0;font-size:18px;line-height:31px}
+.policy li{display:flex;align-items:flex-start;padding:36px 0;border-bottom:1px solid var(--rule)}
+.policy .no{width:35px;flex:none;font:400 14px/18px 'DM Mono',monospace;letter-spacing:.12em;color:var(--mute)}
+.policy h2{width:292px;flex:none;margin:0 97px 0 0;font-weight:500;font-size:20px;line-height:30px}
+.policy p{width:600px;flex:none;margin:0;font-size:16px;line-height:30px}
+.note{margin:48px 0 0;font-size:12px;line-height:14px;letter-spacing:.04em;color:var(--mute)}
+.policy+.note{line-height:22px}
