@@ -1,0 +1,14 @@
+/* Loaded only when JavaScript is off or main.js fails: shows the page as it looks after the opening. */
+.mask .ch,.fade,.ttl .t .ch,.ttl .en,.mk2 i,.stm .ch{transition:none!important}
+.mask .ch,.ttl .t .ch{transform:none!important}
+.fade,.tl,.gn>*,.hb a,.ttl .en{opacity:1!important;transform:none!important;pointer-events:auto!important}
+.mk2 .sq,.mk2 .dt{opacity:1!important;transform:none!important}
+.stm .ch{color:var(--ink)!important}
+.herob{transform:none!important}
+.mark{transform:translate(820px,177px) scale(1.12)!important}
+.mark>:not(.still){display:none!important}
+.mark .still{display:block;width:275px;height:275px;fill:var(--ink)}
+/* without the docking script these would cover the text, so they scroll away with the hero */
+.gn{position:absolute;top:601px!important}
+.hb a{position:absolute;top:780px!important}
+#hero{height:900px}
