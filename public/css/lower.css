@@ -69,3 +69,28 @@
 .steps .ibox svg{width:26px;height:26px;stroke-width:1.154}
 .steps h3{margin:0;font-weight:700;font-size:22px;line-height:26px}
 .steps p{margin:0;font-weight:500;font-size:14px;line-height:24px;color:#2b2f36}
+
+/* ---------- タグ(カテゴリ・雇用形態など。選択中や募集中は .on) ---------- */
+.tag{display:inline-flex;align-items:center;justify-content:center;flex:none;height:26px;margin:0;padding:0 14px;border:1px solid var(--ink);border-radius:0;background:none;color:var(--ink);font:400 12px/14px 'Noto Sans JP',sans-serif;white-space:nowrap}
+.tag.on{background:var(--ink);color:var(--bg)}
+button.tag{cursor:pointer}
+.tags{display:flex;gap:8px}
+
+/* ---------- お知らせ一覧 ---------- */
+#site.low #hero.hnews{padding:215px 328px 150px 88px;gap:36px}
+#hero.hnews .mono{font-size:12px;line-height:16px}
+.hnews h1{font:600 200px/200px 'Outfit',sans-serif;letter-spacing:.02em}
+#list{padding-bottom:72px}
+/* 行の形とホバーは style.css の .nrow のまま。大きさと罫線だけ変える */
+#list .nlist{border-top:1px solid var(--ink)}
+#list .nrow{gap:32px;height:90px;padding:0;border-top:0;border-bottom:1px solid var(--line)}
+#list .nrow::before{top:0;bottom:-1px}
+#list .nrow[hidden]{display:none}
+#list .nrow .d{font-size:14px}
+#list .nrow .tag{width:88px;padding:0}
+#list .nrow .t{min-width:0;font-size:24px;line-height:36px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#list .nrow:hover .tag{color:var(--bg);border-color:var(--bg)}
+.pager{display:flex;gap:8px;margin-top:48px}
+.pager span{display:flex;align-items:center;justify-content:center;width:48px;height:48px;border:1px solid var(--ink);font:600 15px/19px 'Outfit',sans-serif;cursor:default}
+.pager .on{background:var(--ink);color:var(--bg)}
+.pager svg{width:16px;height:16px;stroke-width:2}

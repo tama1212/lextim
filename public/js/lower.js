@@ -39,12 +39,24 @@ function onScroll(){
   if(btt)btt.inert=!on; // 見えていない間はフォーカスさせない
 }
 
+/* ---- お知らせ一覧: カテゴリが一致する行だけを表示する ---- */
+function news(){
+  const tabs=$$('[data-filter]'),rows=$$('#list .nrow');
+  tabs.forEach(b=>b.addEventListener('click',()=>{
+    tabs.forEach(t=>{const on=t===b;t.classList.toggle('on',on);t.setAttribute('aria-pressed',on);});
+    rows.forEach(a=>{a.hidden=!!b.dataset.filter&&a.dataset.cat!==b.dataset.filter;});
+  }));
+  // 詳細ページができるまで、行を押しても移動しない
+  rows.forEach(a=>a.addEventListener('click',e=>{if(a.getAttribute('href')==='#')e.preventDefault();}));
+}
+
 function init(){
   const rv=$$('.rv');
   try{
     $$('[data-split]').forEach(split);
     $$('.btt .rg').forEach(ring);
     $$('#hero .fade').forEach((f,i)=>f.style.transitionDelay=i*120+'ms');
+    news();
     place();onScroll();
     rv.forEach(s=>s.classList.remove('on'));
     const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('on');io.unobserve(en.target);}}),{threshold:.35});
