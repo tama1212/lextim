@@ -94,3 +94,80 @@ button.tag{cursor:pointer}
 .pager span{display:flex;align-items:center;justify-content:center;width:48px;height:48px;border:1px solid var(--ink);font:600 15px/19px 'Outfit',sans-serif;cursor:default}
 .pager .on{background:var(--ink);color:var(--bg)}
 .pager svg{width:16px;height:16px;stroke-width:2}
+
+/* ---------- 採用: 共通 ---------- */
+.blk{padding-bottom:120px}
+.blk>.mono,.msg>.mono{margin-bottom:32px}
+.lines{width:1024px;margin:0;padding:0;list-style:none;border-top:1px solid var(--ink)}
+.cols{width:1024px;margin:0;padding:0;list-style:none;display:flex;align-items:flex-start;gap:24px}
+.cols>*{width:238px;flex:none;display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding-top:24px;border-top:1px solid var(--ink)}
+/* Contact がボタン3つだけのページ(採用・職種詳細)。見出しの行を48pxにして、区画の高さを424pxにする */
+#contact.c3 .ttl{height:48px}
+/* 大きいボタン。黒地は .btn.go、黒枠は .btn.sl の色と動きを使う */
+.btn.bl{width:auto;height:53px;padding:0 28px;gap:10px;font-weight:500;font-size:15px;letter-spacing:0}
+.btn.bl.go{border:0}
+.btn.bl.sl{height:55px;padding:0 27px}
+.btn.bl .ar{position:relative;right:auto;top:auto;width:21px;height:21px;opacity:1}
+.btn.bl .ar svg{width:21px;height:21px;stroke-width:1.5}
+
+/* ---------- 採用: ヒーロー ---------- */
+#site.low #hero.hrec{padding:140px 328px 55px 88px;gap:28px}
+#hero.hrec .mono{font-size:12px;line-height:16px}
+.hrec h1{width:1024px;font-weight:900;font-size:148px;line-height:163px;letter-spacing:-.035em}
+.hbot{width:1024px;display:flex;align-items:flex-end;gap:12px}
+.hbot p{width:560px;margin:0 auto 0 0;font-size:16px;line-height:30px;color:#2b2f36}
+
+/* ---------- 採用: 数字・メッセージ ---------- */
+#numbers{padding-bottom:96px}
+#numbers .cols>*{padding-bottom:24px}
+#numbers dd{margin:0;display:flex;align-items:flex-end;gap:6px}
+#numbers .n{font:600 112px/112px 'Outfit',sans-serif;letter-spacing:.02em}
+#numbers .u{font-weight:700;font-size:20px;line-height:24px;margin-bottom:11px}
+.msg{padding-top:72px;padding-bottom:120px}
+.msg p{margin:0;width:1024px;font-weight:700;font-size:48px;line-height:70px;letter-spacing:-.01em}
+.msg p span{color:#c3c7cd}
+
+/* ---------- 採用: 働き方 ---------- */
+.wlist li{display:flex;align-items:flex-start;gap:48px;height:138px;padding:40px 0;border-bottom:1px solid var(--ink)}
+.wlist .ibox{width:56px;height:56px}
+.wlist .ibox svg{width:26px;height:26px;stroke-width:1.154}
+.wlist .no{width:164px;flex:none;font:400 12px/16px 'DM Mono',monospace;letter-spacing:.06em;color:var(--mute)}
+.wlist h3{width:316px;flex:none;margin:0;font-weight:900;font-size:44px;line-height:57px;letter-spacing:-.01em}
+.wlist p{width:344px;flex:none;margin:0;font-size:15px;line-height:28px;color:#2b2f36}
+
+/* ---------- 職種の行(採用の募集職種・職種詳細のほかの募集職種)。ホバーは .nrow と同じ ---------- */
+.prow{position:relative;display:flex;align-items:center;gap:40px;height:137px;border-bottom:1px solid var(--ink)}
+.prow::before{content:'';position:absolute;left:-16px;right:-16px;top:0;bottom:-1px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
+.prow>*{position:relative;z-index:1}
+.prow .no{width:60px;flex:none;font:400 14px/18px 'DM Mono',monospace;color:var(--mute)}
+.prow .ibox{width:48px;height:48px}
+.prow .ibox svg{width:22px;height:22px;stroke-width:1.364}
+.prow .nm{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
+.prow b{font:600 36px/38px 'Outfit',sans-serif;letter-spacing:.03em;white-space:nowrap}
+.prow .nm span{font-size:15px;line-height:18px;color:#2b2f36}
+.prow .st{width:80px;flex:none;font-weight:500;font-size:15px;line-height:18px;color:var(--acc)}
+.prow .no,.prow .ibox,.prow b,.prow .nm span,.prow .tag{transition:color .3s var(--ease),border-color .3s var(--ease)}
+.prow:hover::before{transform:none}
+.prow:hover .no{color:var(--mute-d)}.prow:hover b,.prow:hover .nm span{color:var(--bg)}
+.prow:hover .tag{color:var(--bg);border-color:var(--bg)}.prow:hover .ibox{color:var(--bg);border-color:#555a63}
+
+/* ---------- 採用: メンバーの声 ---------- */
+.voices{width:1024px;margin:0;padding:0;list-style:none;display:flex;gap:24px}
+.voices li{flex:1 1 0;min-width:0;min-height:446px;background:#fff}
+.voices .ph{height:300px;background:#e6e8eb}
+.voices .cp{padding:28px}
+.voices .q{margin:0 0 16px;font-weight:700;font-size:20px;line-height:31px}
+.voices .by{margin:0;font-size:12px;line-height:12px;color:var(--mute)}
+
+/* ---------- 採用: 選考フロー ---------- */
+#flow .no{font:600 64px/64px 'Outfit',sans-serif;letter-spacing:.03em;color:var(--acc)}
+#flow h3{margin:0;font-weight:900;font-size:24px;line-height:29px}
+#flow p{margin:0;font-size:14px;line-height:26px;color:#2b2f36}
+
+/* ---------- 採用: よくある質問(JSなしで開閉する) ---------- */
+#faq details{border-bottom:1px solid var(--line)}
+#faq summary{display:flex;align-items:center;justify-content:space-between;height:104px;font-weight:500;font-size:22px;line-height:32px;list-style:none;cursor:pointer}
+#faq summary::-webkit-details-marker{display:none}
+#faq summary svg{width:24px;height:24px;flex:none}
+#faq details[open] .v{display:none}
+#faq details p{margin:0;width:900px;padding:0 0 36px;font-size:16px;line-height:29px;color:#2b2f36}
