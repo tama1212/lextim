@@ -4,7 +4,7 @@
 .fade,.tl,.gn>*,.hb a,.ttl .en{opacity:1!important;transform:none!important;pointer-events:auto!important}
 .mk2 .sq,.mk2 .dt{opacity:1!important;transform:none!important}
 .stm .ch{color:var(--ink)!important}
-.mark{transform:translate(820.35px,177.35px) scale(1.1175)!important}
+.mark{transform:translate(820px,177px) scale(1.12)!important}
 .mark>:not(.still){display:none!important}
 .mark .still{display:block;width:275px;height:275px;fill:var(--ink)}
 /* without the docking script these would cover the text, so they scroll away with the hero */

@@ -47,7 +47,7 @@ button{font:inherit;color:inherit}
 .noanim,.noanim *{transition:none!important}
 
 .mark{position:absolute;z-index:1;left:0;top:0;width:275px;height:275px;transform-origin:0 0;transform:translate(420px,150px) scale(2.1818);transition:transform .8s var(--ease),opacity .6s ease-out}
-#site.s3 .mark{transform:translate(820.35px,177.35px) scale(1.1175)}
+#site.s3 .mark{transform:translate(820px,177px) scale(1.12)}
 .mark .still{display:none}
 .mark .bar{position:absolute;background:var(--ink);overflow:hidden;will-change:transform,opacity}
 .mark .mc{position:absolute;inset:0;background:var(--rainbow);filter:brightness(1.08) saturate(1.15);background-size:200% 100%}
