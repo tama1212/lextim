@@ -40,6 +40,7 @@ Figma ファイル: bLDX7KFNU4IUVoGra6GfU7 ページ「10 Simple / PC」
 - Contact の見出しは、全ページ共通で、Outfit「Contact」+ 和文サブ(Figmaのお知らせ、採用、職種詳細は古い表記のため、コードを正とする)。
 - 職種ヒーローの下余白は95で統一(Figmaは0〜126でばらついている。コードを正とする)。職種ごとの見出しの大きさは fit-text で決まる。
 - Figmaとコードの差(コードを正とする。Figma側は後で直す): 職種ページの仕事内容の文字枠が列の幅(656px)を超えている / メンバーの声(Voice)と選考フロー(Flow)の文字が枠に入りきらず切れている(コードでは折り返して伸ばしている。Voice 645px、Flow 362px)。
+- 表記: 「レセプト」に揃える(「レシート」は使わない)。会社概要の事業内容も「レセプトシステム」に直した。
 
 ## 公開環境
 - Cloudflare Pages プロジェクト lextim-preview(https://lextim-preview.pages.dev)
