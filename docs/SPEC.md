@@ -26,7 +26,7 @@ Figma ファイル: bLDX7KFNU4IUVoGra6GfU7 ページ「10 Simple / PC」
 - 768px未満では非表示にする予定(レスポンシブ対応時)。
 
 ## 下層ページ
-- 実装済み: サービス(/service/)、お知らせ(/news/)、採用(/recruit/)、職種詳細7ページ(/recruit/<slug>/)、会社概要(/company/)、プライバシーポリシー(/privacy/)、お知らせ詳細(/news/recruit-page-published/)。共通部品は public/css/lower.css と public/js/lower.js。
+- 実装済み: サービス(/service/)、お知らせ(/news/)、採用(/recruit/)、職種詳細7ページ(/recruit/<slug>/)、会社概要(/company/)、プライバシーポリシー(/privacy/)、お知らせ詳細(/news/recruit-page-published/)、代表挨拶(/message/)。共通部品は public/css/lower.css と public/js/lower.js。
 - フッター(全ページ共通): 「会社概要」(/company/)と「プライバシーポリシー」(/privacy/)のリンクを、間隔24px、中央揃えで並べる。会社概要のリンクはあとから足したもの。
 - 下層ページのセクション見出し(Process、Contact など)は 40px。トップのセクション見出しは 28px(Figmaの仕様どおり。統一するかは未決)。
 - 固定位置のブランド426 / ナビ469 は、1440×900のときの値。ほかの高さでは、トップと同じく画面の下端を基準に動く。
@@ -61,3 +61,7 @@ Figma ファイル: bLDX7KFNU4IUVoGra6GfU7 ページ「10 Simple / PC」
 - プライバシーポリシーは雛形。公開前に、専門家かご自身で確認する。Cookieの項は、解析ツールを使わないなら削除する。
 - お知らせ詳細の前後リンクと、お知らせ一覧の2行目以降のリンクは未接続(WordPress接続時に実装)。
 - お知らせ詳細の画像は仮ブロック。
+- 代表の名前(姓のみ。下の名は未定)。
+- 代表の担当とひとこと(仮)。
+- 代表挨拶の写真(背景2枚と人物2枚。実写を用意する)。
+- 代表2人の順は、五十音順(兼松、藤田)で固定。入れ替えない。

@@ -218,6 +218,7 @@ button.tag{cursor:pointer}
 .deflist>div{display:flex;align-items:flex-start;gap:32px;padding:30px 0;border-bottom:1px solid var(--rule)}
 .deflist dt{width:140px;flex:none;font-weight:500;font-size:14px;line-height:17px;letter-spacing:.04em;color:var(--mute)}
 .deflist dd{flex:1;margin:0;font-size:18px;line-height:31px}
+.deflist .ln{display:inline-block;font-weight:500;font-size:14px;line-height:17px}
 .policy li{display:flex;align-items:flex-start;padding:36px 0;border-bottom:1px solid var(--rule)}
 .policy .no{width:35px;flex:none;font:400 14px/18px 'DM Mono',monospace;letter-spacing:.12em;color:var(--mute)}
 .policy h2{width:292px;flex:none;margin:0 97px 0 0;font-weight:500;font-size:20px;line-height:30px}
