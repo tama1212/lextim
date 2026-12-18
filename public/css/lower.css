@@ -210,3 +210,60 @@ button.tag{cursor:pointer}
 #others .prow b{line-height:45px}
 #others .prow>svg{width:25px;height:25px;flex:none;transition:color .3s var(--ease)}
 #others .prow:hover>svg{color:var(--bg)}
+
+/* ---------- 会社概要・プライバシーポリシー(ヒーローは .hnews。フィルタが無い分、高さは617px) ---------- */
+.low{--rule:rgba(11,12,14,.12)}
+.doc{padding-bottom:72px}
+.deflist,.policy{width:1024px;margin:0;padding:0;list-style:none;border-top:1px solid var(--rule)}
+.deflist>div{display:flex;align-items:flex-start;gap:32px;padding:30px 0;border-bottom:1px solid var(--rule)}
+.deflist dt{width:140px;flex:none;font-weight:500;font-size:14px;line-height:17px;letter-spacing:.04em;color:var(--mute)}
+.deflist dd{flex:1;margin:0;font-size:18px;line-height:31px}
+.deflist .ln{display:inline-block;font-weight:500;font-size:14px;line-height:17px}
+.policy li{display:flex;align-items:flex-start;padding:36px 0;border-bottom:1px solid var(--rule)}
+.policy .no{width:35px;flex:none;font:400 14px/18px 'DM Mono',monospace;letter-spacing:.12em;color:var(--mute)}
+.policy h2{width:292px;flex:none;margin:0 97px 0 0;font-weight:500;font-size:20px;line-height:30px}
+.policy p{width:600px;flex:none;margin:0;font-size:16px;line-height:30px}
+.note{margin:48px 0 0;font-size:12px;line-height:14px;letter-spacing:.04em;color:var(--mute)}
+.policy+.note{line-height:22px}
+
+/* ---------- お知らせ詳細(題名が長いときは折り返し、ヒーローが伸びる) ---------- */
+#site.low #hero.hpost{min-height:615px;padding:112px 328px 95px 88px;gap:26px}
+#hero.hpost .mono{font-size:12px;line-height:16px}
+.pmeta{display:flex;align-items:center;gap:16px}
+.pmeta time{font:400 14px/18px 'DM Mono',monospace;letter-spacing:.04em;color:var(--mute)}
+.hpost h1{width:1024px;font-weight:900;font-size:64px;line-height:83px}
+#post{display:flex;flex-direction:column;align-items:flex-start;gap:48px;padding-top:64px;padding-bottom:120px}
+.article{width:656px;display:flex;flex-direction:column;gap:28px}
+.article>*{margin:0}
+.article p{font-size:17px;line-height:33px}
+.article h2{font-weight:900;font-size:28px;line-height:39px}
+.article .ph{height:368px;background:#dbdee0}
+.pnav{width:656px;display:flex;justify-content:space-between;padding:27px 0;border:solid var(--rule);border-width:1px 0;font-weight:500;font-size:14px;line-height:14px}
+.btn.back{font-weight:500;font-size:14px;letter-spacing:0}
+
+/* ---------- 代表挨拶(ヒーローは会社概要と同じ .hnews) ---------- */
+#greeting{display:flex;flex-direction:column;gap:96px;padding-bottom:120px}
+#greeting .mono{letter-spacing:.12em}
+.vow{width:1024px;margin:0;font-weight:900;font-size:56px;line-height:73px}
+.letter{display:flex;align-items:flex-start;gap:64px}
+.letter>.mono{width:360px;flex:none}
+.letter .tx{width:600px;flex:none;display:flex;flex-direction:column;gap:28px}
+.letter .tx p{margin:0;font-size:17px;line-height:33px}
+.sign{display:flex;gap:32px;font-weight:500;font-size:16px;line-height:19px;white-space:pre}
+/* 代表の段(1024×520)。.l は背景写真が左。2人の大きさは必ず同じにする */
+.rep{position:relative;width:1024px;height:520px}
+.rep>*{position:absolute}
+.rep .bgp{left:484px;top:0;width:540px;height:360px;background:#dbdee0}
+.rep .por{left:364px;top:150px;width:260px;height:325px;background:#c4c8cc;box-shadow:0 0 0 8px var(--bg)}
+.rep .cp{left:0;bottom:45px;width:324px;display:flex;flex-direction:column;gap:16px} /* 下端を人物写真の下端(y=475)に合わせる */
+.rep.l .bgp{left:0}.rep.l .por{left:400px}.rep.l .cp{left:700px}
+.rep .cp>*,.rep h2{margin:0}
+.rep .nm{display:flex;align-items:flex-end;gap:16px}
+.rep h2{font-weight:900;font-size:36px;line-height:43px}
+.rep .nm span{font:400 13px/17px 'DM Mono',monospace;letter-spacing:.12em;color:var(--mute)}
+.rep .job{font-weight:500;font-size:14px;line-height:22px;letter-spacing:.02em}
+.rep .word{font-size:15px;line-height:28px}
+/* 写真の枠。空のときだけ仮の文字(data-ph)を出す */
+.shot img{display:block;width:100%;height:100%;object-fit:cover}
+.shot:empty::after{content:attr(data-ph);position:absolute;left:20px;top:20px;white-space:pre;font:400 12px/19px 'DM Mono','Noto Sans JP',monospace;color:var(--mute)}
+.por:empty::after{top:auto;bottom:20px}

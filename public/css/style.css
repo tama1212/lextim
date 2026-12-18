@@ -202,5 +202,10 @@ button{font:inherit;color:inherit}
 .wmk .w{font:600 28px/28px 'Outfit',sans-serif;letter-spacing:.14em;color:#fff;padding-left:.14em}
 .wmk .n{font:700 11px/13px 'Noto Sans JP',sans-serif;letter-spacing:.14em;color:var(--sub-d)}
 .fine{display:flex;flex-direction:column;align-items:center;gap:10px;font-size:12px;line-height:14px;color:var(--mute-d)}
+.fl{display:flex;justify-content:center;gap:24px}
+/* ホバーの下線は .gn .l と同じ動き */
+.fl a,.ln{position:relative}
+.fl a::after,.ln::after{content:'';position:absolute;left:0;bottom:-3px;width:100%;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+.fl a:hover::after,.ln:hover::after{transform:scaleX(1)}
 
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.mq .tr,.btt .rg{animation:none}*{transition-duration:.01s!important;transition-delay:0s!important}}
